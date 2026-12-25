@@ -1,0 +1,283 @@
+[gd_scene load_steps=32 format=3 uid="uid://7gogfv6oaqmt"]
+
+[ext_resource type="Script" path="res://CharacterBody2D.gd" id="1_m2egl"]
+[ext_resource type="Script" path="res://Main.gd" id="1_pgwda"]
+[ext_resource type="Texture2D" uid="uid://yfxqxrwuyinj" path="res://TinyCircle.aseprite" id="3_nfoya"]
+[ext_resource type="Script" path="res://Camera2D.gd" id="5_33b46"]
+[ext_resource type="PackedScene" uid="uid://pp6mhby0qm2" path="res://Bounce.aseprite" id="6_07hiv"]
+[ext_resource type="Script" path="res://Bounce.gd" id="6_jk6oy"]
+[ext_resource type="Script" path="res://Spike.gd" id="8_vhbfe"]
+[ext_resource type="Texture2D" uid="uid://bevwejtusy4ea" path="res://1Spike.aseprite" id="9_ofush"]
+[ext_resource type="Texture2D" uid="uid://cfw4afwsqthoe" path="res://TileSet3.aseprite" id="10_071q4"]
+[ext_resource type="Texture2D" uid="uid://cdpnnfyacndel" path="res://Circle3.aseprite" id="10_s8jen"]
+[ext_resource type="PackedScene" uid="uid://dvsxni7rsha71" path="res://Platform.aseprite" id="11_r37vf"]
+[ext_resource type="Script" path="res://Platform.gd" id="12_igblw"]
+[ext_resource type="Texture2D" uid="uid://c7jf0n2uy2vgw" path="res://Bounce.png" id="13_50q7u"]
+[ext_resource type="Texture2D" uid="uid://c6w7simpw2kug" path="res://Platform.png" id="13_iocgi"]
+[ext_resource type="Texture2D" uid="uid://w7f67fkv453h" path="res://Door.aseprite" id="15_cegb0"]
+[ext_resource type="Script" path="res://Door.gd" id="15_tkegb"]
+
+[sub_resource type="Gradient" id="Gradient_iskss"]
+offsets = PackedFloat32Array(0.326667, 0.986667)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1tcuf"]
+radius = 23.4189
+
+[sub_resource type="Gradient" id="Gradient_b8cec"]
+offsets = PackedFloat32Array(0.353333, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bwy2"]
+atlas = ExtResource("13_50q7u")
+region = Rect2(29, 0, 29, 9)
+margin = Rect2(2, 23, 3, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6nfy"]
+atlas = ExtResource("13_50q7u")
+region = Rect2(0, 0, 29, 15)
+margin = Rect2(2, 17, 3, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwstq"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_7bwy2")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_o6nfy")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_7bwy2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6n7xi"]
+size = Vector2(35.7, 34.0677)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s6bhw"]
+texture = ExtResource("10_071q4")
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_r8dk1"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_s6bhw")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olij5"]
+atlas = ExtResource("13_iocgi")
+region = Rect2(0, 0, 29, 7)
+margin = Rect2(2, 23, 3, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvchs"]
+atlas = ExtResource("13_iocgi")
+region = Rect2(29, 0, 29, 7)
+margin = Rect2(2, 23, 3, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y75tm"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_olij5")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_mvchs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cymvs"]
+size = Vector2(29.3333, 7.00001)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owxuk"]
+size = Vector2(27.6667, 1.66667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ua4r"]
+size = Vector2(46, 58.3333)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_pgwda")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+position = Vector2(280, 294)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.2
+texture = ExtResource("3_nfoya")
+direction = Vector2(1, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 300.0
+color_ramp = SubResource("Gradient_iskss")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(139, 136)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_m2egl")
+spawn_point = Vector2(250, 500)
+
+[node name="Circle2" type="Sprite2D" parent="CharacterBody2D"]
+position = Vector2(1, 0)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("10_s8jen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(1.33333, 0)
+shape = SubResource("CircleShape2D_1tcuf")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="CharacterBody2D"]
+position = Vector2(6, 23)
+amount = 20
+lifetime = 0.3
+texture = ExtResource("3_nfoya")
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+color_ramp = SubResource("Gradient_b8cec")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("5_33b46")
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Bounce" type="Area2D" parent="Level"]
+texture_filter = 1
+position = Vector2(406, 450)
+scale = Vector2(3, 3)
+script = ExtResource("6_jk6oy")
+
+[node name="Bounce2" parent="Level/Bounce" instance=ExtResource("6_07hiv")]
+position = Vector2(3, 10)
+sprite_frames = SubResource("SpriteFrames_vwstq")
+frame_progress = 0.856078
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Bounce"]
+position = Vector2(3.59999, 20.4)
+scale = Vector2(0.817926, 0.315779)
+shape = SubResource("RectangleShape2D_6n7xi")
+
+[node name="Spike" type="Area2D" parent="Level"]
+position = Vector2(520, 453)
+scale = Vector2(3, 3)
+script = ExtResource("8_vhbfe")
+
+[node name="1Spike" type="Sprite2D" parent="Level/Spike"]
+position = Vector2(12, 15.6667)
+scale = Vector2(0.192523, 0.192523)
+texture = ExtResource("9_ofush")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Spike"]
+position = Vector2(12.6667, 16.3333)
+polygon = PackedVector2Array(-0.333328, -6.33333, -8, 9.33334, 7.66667, 9.33334)
+
+[node name="TileMap" type="TileMap" parent="Level"]
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_r8dk1")
+format = 2
+layer_0/tile_data = PackedInt32Array(720899, 0, 0, 720900, 0, 0, 720901, 0, 0, 720902, 0, 0, 720903, 0, 0, 720904, 0, 0, 720905, 0, 0, 720906, 0, 0, 720907, 0, 0, 720908, 0, 0, 720909, 0, 0, 720910, 0, 0, 720911, 0, 0, 720912, 0, 0, 720913, 0, 0, 720914, 0, 0, 720915, 65536, 0, 720916, 65536, 1, 786435, 65536, 1, 786436, 65536, 1, 786437, 65536, 1, 786438, 65536, 1, 786439, 65536, 1, 786440, 65536, 1, 786441, 65536, 1, 786442, 65536, 1, 786443, 65536, 1, 786444, 65536, 1, 786445, 65536, 1, 786446, 65536, 1, 786447, 65536, 1, 786448, 65536, 1, 786449, 65536, 1, 786450, 65536, 1, 786451, 65536, 1, 786452, 65536, 1, 851988, 65536, 1, 851987, 65536, 1, 851986, 65536, 1, 851985, 65536, 1, 851984, 65536, 1, 851983, 65536, 1, 851982, 65536, 1, 851981, 65536, 1, 851980, 65536, 1, 851979, 65536, 1, 851978, 65536, 1, 851977, 65536, 1, 851976, 65536, 1, 851975, 65536, 1, 851974, 65536, 1, 851973, 65536, 1, 851972, 65536, 1, 851971, 65536, 1, 655362, 0, 1342177280, 589826, 0, 1342177280, 524290, 0, 1342177280, 458754, 0, 1342177280, 655381, 65536, 1, 589845, 65536, 0, 524309, 0, 1610612736, 458773, 0, 1610612736, 393237, 0, 1610612736, 720917, 65536, 1, 720898, 65536, 1342177280, 655379, 131072, 1610612736, 589844, 131072, 1610612736, 655380, 65536, 0)
+
+[node name="Platform2" parent="Level" instance=ExtResource("11_r37vf")]
+texture_filter = 1
+position = Vector2(440, 347)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_y75tm")
+script = ExtResource("12_igblw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Level/Platform2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platform2/StaticBody2D"]
+position = Vector2(0.666664, 10.1667)
+shape = SubResource("RectangleShape2D_cymvs")
+
+[node name="Area2D" type="Area2D" parent="Level/Platform2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platform2/Area2D"]
+position = Vector2(0.333328, 6.83333)
+shape = SubResource("RectangleShape2D_owxuk")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Level/Platform2"]
+emitting = false
+amount = 2
+lifetime = 0.4
+one_shot = true
+texture = ExtResource("3_nfoya")
+
+[node name="Bounce2" type="Area2D" parent="Level"]
+texture_filter = 1
+position = Vector2(517, 376)
+scale = Vector2(3, 3)
+script = ExtResource("6_jk6oy")
+
+[node name="Bounce2" parent="Level/Bounce2" instance=ExtResource("6_07hiv")]
+position = Vector2(3, 10)
+sprite_frames = SubResource("SpriteFrames_vwstq")
+frame_progress = 0.856078
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Bounce2"]
+position = Vector2(3.59999, 20.4)
+scale = Vector2(0.817926, 0.315779)
+shape = SubResource("RectangleShape2D_6n7xi")
+
+[node name="Door" type="Area2D" parent="Level"]
+position = Vector2(517, 376)
+scale = Vector2(3, 3)
+script = ExtResource("15_tkegb")
+
+[node name="Door" type="Sprite2D" parent="Level/Door"]
+texture_filter = 2
+position = Vector2(59.3333, 2.33333)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("15_cegb0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Door"]
+position = Vector2(61.6667, 5.5)
+shape = SubResource("RectangleShape2D_0ua4r")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = -8353.0
+offset_top = -7162.0
+offset_right = -8313.0
+offset_bottom = -7122.0
+scale = Vector2(507.053, 350.998)
+color = Color(0, 0, 0, 1)
+
+[connection signal="body_entered" from="Level/Bounce" to="Level/Bounce" method="_on_body_entered"]
+[connection signal="body_entered" from="Level/Spike" to="Level/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="Level/Platform2/Area2D" to="Level/Platform2" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Level/Platform2/Area2D" to="Level/Platform2" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Level/Bounce2" to="Level/Bounce2" method="_on_body_entered"]
+[connection signal="body_entered" from="Level/Door" to="Level/Door" method="_on_body_entered"]
